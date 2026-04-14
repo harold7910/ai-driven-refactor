@@ -2,6 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   timeout: 30000,
+  fullyParallel: true,
   use: {
     baseURL: 'https://the-internet.herokuapp.com',
     browserName: 'chromium',
@@ -10,6 +11,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'legacy', testDir: './legacy' },
-    { name: 'refactored', testDir: './refactored' },
+    { name: 'refactored', testDir: './refactored/tests' },
   ],
 });
